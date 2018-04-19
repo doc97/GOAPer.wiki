@@ -17,7 +17,7 @@ important differences between GOAP and and decision trees is the ability to
 react to external change. GOAP can dynamically alter the plan during runtime.
 
 Before continuing, I urge you to read the article mentioned above, or head over
-to the [documentation][docs-model] for a quick rundown on the terms used when
+to the [documentation](../Data-model) for a quick rundown on the terms used when
 discussing GOAP.
 
 ### Design considerations
@@ -28,7 +28,7 @@ The graph is a directed acyclic graph (DAG)\[[4][dag]], a tree which starts at
 the root node. For the algorithms supplied with the project I have used
 regressive search as suggested in the article. You are of course allowed to
 create your own algorithm, in which case please refer to the
-[documentation][docs-custom-algorithms].
+[documentation](../Custom-algorithms).
 
 The algorithms that the project contains at the moment are based on A\* and
 the method described by Orkin. Since the graph is a DAG, it might be possible
@@ -56,5 +56,3 @@ valid sequence of actions, a plan, have been formed.
 [dtp]: http://www.public.asu.edu/~kirkwood/DAStuff/decisiontrees/DecisionTreePrimer-1.pdf
 [dag]: https://en.wikipedia.org/wiki/Directed_acyclic_graph
 [topo]: http://www.personal.kent.edu/~rmuhamma/Algorithms/MyAlgorithms/GraphAlgor/topoSort.htm
-[docs-model]: docs/model.md
-[docs-custom-algorithms]: docs/custom-algorithms.md
