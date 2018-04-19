@@ -1,0 +1,15 @@
+# Welcome to the GOAPer Wiki!
+
+- Project documentation
+  - [What is GOAP?](What-is-GOAP)
+  - [Data model](Data-model)
+  - [The console](Console)
+  - [Creating your own algorithms](Custom-algorithms)
+- Course documentation
+  - [Design document](../blob/master/docs/design-document.md)
+  - [Hour report](../blob/master/docs/hour-report.md)
+  - [Performance analysis](../blob/master/docs/performance-analysis.md)
+  - [Weekly report 1](../blob/master/docs/weekly-report-1.md)
+  - [Weekly report 2](../blob/master/docs/weekly-report-2.md)
+  - [Weekly report 3](../blob/master/docs/weekly-report-3.md)
+  - [Weekly report 4](../blob/master/docs/weekly-report-4.md)
