@@ -1,5 +1,3 @@
-# What is GOAP?
-
 > Goal-Oriented Action Planning (GOAP) is a decision-making architecture that
 > takes the next step, and allows characters to decide not only what to do, but
 > how to do it.
