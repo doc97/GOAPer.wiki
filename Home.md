@@ -1,10 +1,10 @@
 # Welcome to the GOAPer Wiki!
 
 - Project documentation
-  - [What is GOAP?](What-is-GOAP)
-  - [Data model](Data-model)
-  - [The console](Console)
-  - [Creating your own algorithms](Custom-algorithms)
+  - [[What is love|What-is-GOAP?]]
+  - [[Data model|Data-model]]
+  - [[The console|Console]]
+  - [[Creating your own algorithms|Custom-algorithms]]
 - Course documentation
   - [Design document](../blob/master/docs/design-document.md)
   - [Hour report](../blob/master/docs/hour-report.md)
