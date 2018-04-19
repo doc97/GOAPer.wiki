@@ -1,4 +1,3 @@
-# GOAPer Model
 The model is the underlying structure of the data that the problem will be expressed in. This document
 explains the different terms and concepts in GOAPer.
 
