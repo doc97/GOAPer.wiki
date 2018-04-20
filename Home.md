@@ -1,7 +1,7 @@
 # Welcome to the GOAPer Wiki!
 
 - Project documentation
-  - [[What is love|What-is-GOAP?]]
+  - [[What is GOAP?|What-is-GOAP?]]
   - [[Data model|Data-model]]
   - [[The console|Console]]
   - [[Creating your own algorithms|Custom-algorithms]]
