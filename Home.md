@@ -4,6 +4,7 @@
   - [[What is GOAP?|What-is-GOAP?]]
   - [[Data model|Data-model]]
   - [[The console|Console]]
+  - [[How to model a problem|How-to-model-a-problem]]
   - [[Creating your own algorithms|Custom-algorithms]]
 - Course documentation
   - [Design document](../blob/master/docs/design-document.md)
