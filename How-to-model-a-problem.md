@@ -20,7 +20,7 @@ Relevant crafting recipes are:
 Relevant resources are:
 
     Wood: Can be acquired without any prerequisites
-    Stone: A pickaxe is required to mine stone
+    Stone: A pickaxe is required to mine stone (for the sake of the example)
     
 Now let's start with the first step.
 
@@ -77,11 +77,11 @@ Next up we define the goal. It is a bit trickier so hang with me.
     {
     	"key": "furnace",
         "value": 1,
-        "reqCode": "="
+        "reqCode": "=="
     }
 ]
 ```
-It looks the as the `start`, except for the `reqCode`. The requirement code `reqCode` determines the requirement type. In code we could write it as:  
+It looks like `start`, except for the `reqCode`. The requirement code `reqCode` determines the requirement type. In code we could write it as:  
 	
     furnace == 1		# variable furnace has to be equal to one
     
@@ -94,7 +94,8 @@ Next up we have to convert all of the actions into JSON format. All of the actio
     	"name": ...,
         "cost": ...,
         "precondition": [...],
-        "postcondition": [...]
+        "postcondition": [...],
+        "consumption": [...]
     },
     ...
 ]
@@ -102,9 +103,10 @@ Next up we have to convert all of the actions into JSON format. All of the actio
 The `name` (String) is the name of the action.  
 The `cost` (Integer) is the _heuristic cost_ of the action.  
 The `precondition` is an array of preconditions (explained below).  
-The `postcondition` is an array of postconditions (explained below).
+The `postcondition` is an array of postconditions (explained below).  
+The `consumption` is an array of postconditions (explained below).
 
-The precondition JSON looks exactly like the one we wrote for the goal. Technically the goal is a form of a precondition. The postcondition again, looks much like the precondition, but it has an operator code `opCode` instead of a `reqCode`. Here is an example.
+The precondition JSON looks exactly like the one we wrote for the goal. Technically the goal is a specialized form of a precondition. The postcondition again, looks much like the precondition, but it has an operator code `opCode` instead of a `reqCode`. Here is an example.
 ```JSON
 {
     "key": "wood",
@@ -116,6 +118,10 @@ The precondition JSON looks exactly like the one we wrote for the goal. Technica
 
 Other supported operators are subtraction `"-"` and assignment `"="`. The assignment operator is the default so it can be omitted.
 
+The `consumption` array is used for keys that are "consumed" when the action is used. So any keys that the action both requires and "uses" go in this array, and **not** in the `postcondition`. An example would be materials that are used when crafting an item. The crafted item would go into the `postcondition` array, while the materials would go in the `consumption` array.
+
+Lastly I'll explain what I mean by _heuristic cost_. The meaning of the cost is decided by the person who creates the problem scenario. Usually it is used as a way to rank plans, a plan with a lower total cost is better. But the cost can also be ignored and not used, depending on how the used algorithm is written.
+ 
 ---
 
 And that is all there is! Congratulations for making it this far. Now let's take a look at the final JSON with all of the pieces put together.
@@ -174,15 +180,18 @@ And that is all there is! Congratulations for making it this far. Now let's take
                 }
             ],
             "postcondition": [
-            	{
-                    "key": "wood",
-                    "value": 4,
-                    "opCode": "-"
-                },
+            	
                 {
                     "key": "workbench",
                     "value": 1,
                     "opCode": "+"
+                }
+            ],
+            "consumption": [
+                {
+                    "key": "wood",
+                    "value": 4,
+                    "opCode": "-"
                 }
             ]
         },
@@ -197,15 +206,17 @@ And that is all there is! Congratulations for making it this far. Now let's take
                 }
             ],
             "postcondition": [
-            	{
+                {
+                    "key": "pickaxe",
+                    "value": 1,
+                    "opCode": "+"
+                }
+            ],
+            "consumption": [
+                {
                     "key": "wood",
                     "value": 5,
                     "opCode": "-"
-                },
-                {
-                	"key": "pickaxe",
-                    "value": 1,
-                    "opCode": "+"
                 }
             ]
         },
@@ -220,15 +231,17 @@ And that is all there is! Congratulations for making it this far. Now let's take
                 }
             ],
             "postcondition": [
-            	{
-                    "key": "stone",
-                    "value": 8,
-                    "opCode": "-"
-                },
                 {
                     "key": "furnace",
                     "value": 1,
                     "opCode": "+"
+                }
+            ],
+            "consumption": [
+                {
+                    "key": "stone",
+                    "value": 8,
+                    "opCode": "-"
                 }
             ]
         },
