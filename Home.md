@@ -5,7 +5,7 @@
   - [[Data model|Data-model]]
   - [[The console|Console]]
   - [[How to model a problem|How-to-model-a-problem]]
-  - [[Creating your own algorithms|Custom-algorithms]]
+  - [[Algorithms: explained|Algorithms:-explained]]
 - Course documentation
   - [Design document](../blob/master/docs/design-document.md)
   - [Hour report](..blob/master/docs/hour-report.md)
