@@ -3,7 +3,7 @@
 ## Overview
 
 **The general problem**  
-A `PlanningAlgorithm` should find the best sequence of actions to go from the start state to the wanted goal state. What is "best" is up to each algorithm to decide.
+A `PlanningAlgorithm` should find the best sequence of actions to get from the start state to the wanted goal state. What is "best" is up to each algorithm to decide.
 
 **What is the input?**  
 The inputs are:
@@ -11,9 +11,9 @@ The inputs are:
 - A start state
     - A list of keys, eg. [money = 10, supply = 5]
 - The desired goal state
-    - A list of preconditions, eg. [money > 0, supply > 20]
+    - A list of preconditions, eg. [money > 0, supply == 20]
 - A set of actions
-    - Eg. ["buy supply"]
+    - Eg. ["buy 5 supply", "buy 10 supply"]
 
 **What is the output?**  
 The output is a sequence of actions.
@@ -29,13 +29,14 @@ Determine if the action is a "Good Action". This is used filter out actions that
 **Step 2**: Create a new edge  
 If the Action is good, create a new edge representing the Action and a node it connects to. Save the requirements and consumption of resources of the Action. The new node is located at the end of the action chain.
 
-**Step 3**: Check for completeness
+**Step 3**: Check for completeness  
 Check if we have found a valid plan. This is done by starting at the start state (node) and then in the reverse order of addition, connect the actions one by one so that it becomes a long chain. For every action that is added the algorithm checks whether all requirements for that action have been met. If not, then we know that the sequence of actions is incomplete and the check can return false. If all actions are valid, check that the goal's requirement have also been met.
 
-**Step 4**: Repeat until complete  
+**Step 4**: Repeat until the plan is complete  
 If the check fails then more actions are needed so go back to steps 1, unless, no good actions can be found, in which case terminate and return an empty sequence.
 
-**Step 5**: We now have a sequence of actions (edges) that lead from the start state (node) to the goal state (node). The last thing to do is to reverse the order of the actions to get a natural ordering of the first action being at index 0.
+**Step 5**: Reverse actions sequence  
+We now have a sequence of actions (edges) that lead from the start state (node) to the goal state (node). The last thing to do is to reverse the order of the actions to get a natural ordering of the first action being at index 0.
 
 (**Step 6**): Since the `PlanningAlgorithm` interface requires the method `formulatePlans` to return a list of plans, the algorithm is going to return the recently found plan as well as all the other plans that are currently being probed.
 
