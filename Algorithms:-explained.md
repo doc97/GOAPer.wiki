@@ -1,5 +1,3 @@
-# Algorithms: explained
- 
 ## Overview
 
 **The general problem**  
